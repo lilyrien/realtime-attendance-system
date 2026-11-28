@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #1d332b;
+  background: #f4f8f5;
+}
+body { margin: 0; min-height: 100vh; }
+.topbar {
+  height: 82px; padding: 0 max(5vw, 22px); display: flex; align-items: center;
+  gap: 13px; background: #fff; border-bottom: 1px solid #e4ece6;
+}
+.brand-mark {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 13px; color: white; background: #16865b; font-size: 25px; font-weight: 800;
+}
+.topbar h1 { margin: 0; font-size: 19px; letter-spacing: -.4px; }
+.topbar p { margin: 3px 0 0; color: #819087; font-size: 12px; }
+.live {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  color: #16865b; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+}
+.live span { width: 8px; height: 8px; border-radius: 50%; background: #25b77b; }
+.layout {
+  width: min(1080px, calc(100% - 36px)); margin: 48px auto;
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px;
+}
+.intro { padding: 20px 12px 20px 2px; }
+.eyebrow { margin: 0 0 10px; color: #16865b; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+.intro h2 { margin: 0; color: #1d332b; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -2px; }
+.intro h2 span { color: #16865b; }
+.intro-copy { max-width: 390px; margin: 17px 0; color: #78877e; font-size: 14px; line-height: 1.7; }
+.date-line { margin-top: 30px; color: #839087; font-size: 12px; }
+.panel { background: white; border: 1px solid #e5ede7; border-radius: 17px; box-shadow: 0 12px 35px #183c2910; }
+.checkin { padding: 25px; }
+.section-title, .dashboard-heading { display: flex; align-items: center; justify-content: space-between; }
+.section-title h3, .dashboard-heading h3 { margin: 0; font-size: 19px; }
+.icon-box, .stat-icon {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+  color: #16865b; background: #eaf6ef; font-size: 22px;
+}
+form { margin-top: 24px; display: flex; flex-direction: column; }
+label { margin: 0 0 7px; color: #43564b; font-size: 12px; font-weight: 700; }
+input {
+  width: 100%; height: 46px; margin-bottom: 17px; padding: 0 13px;
+  border: 1px solid #dfe8e1; border-radius: 9px; outline: none; font: inherit; font-size: 13px;
+}
+input:focus { border-color: #16865b; box-shadow: 0 0 0 3px #16865b18; }
+form button {
+  height: 47px; border: 0; border-radius: 9px; color: white; background: #16865b;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+form button:hover { background: #106f49; }
+form button span { margin-left: 8px; }
+.form-message { min-height: 16px; margin: 10px 0 0; color: #16865b; font-size: 12px; }
+.small-note { margin: 5px 0 0; color: #99a39c; font-size: 11px; line-height: 1.5; }
+.dashboard { grid-column: 1 / -1; padding: 25px; }
+.clear-button { padding: 9px 13px; border: 1px solid #e4eae5; border-radius: 8px; background: white; color: #748178; font: inherit; font-size: 11px; cursor: pointer; }
+.clear-button:hover { background: #f7faf7; }
+.stat-card {
+  margin-top: 21px; padding: 18px 20px; display: flex; align-items: center;
+  justify-content: space-between; border-radius: 12px; background: #f0f8f3;
+}
+.stat-card p { margin: 0 0 5px; color: #718077; font-size: 12px; }
+.stat-card strong { color: #16865b; font-size: 31px; }
+.stat-icon { width: 44px; height: 44px; font-size: 22px; }
+.table-heading { margin: 25px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+.table-heading h4 { margin: 0; font-size: 14px; }
+.table-heading span { color: #96a198; font-size: 11px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+th { padding: 12px 10px; color: #95a098; background: #fafcfb; font-size: 9px; letter-spacing: .8px; }
+td { padding: 14px 10px; border-bottom: 1px solid #eef2ef; color: #526258; font-size: 12px; }
+.status { padding: 5px 9px; border-radius: 20px; color: #16865b; background: #eaf6ef; font-size: 10px; font-weight: 800; }
+.empty-row td { padding: 25px; color: #9aa49d; text-align: center; }
+.notice { min-height: 14px; margin: 14px 0 0; color: #8a978e; font-size: 11px; }
+footer { padding: 0 20px 25px; color: #a0aaa3; text-align: center; font-size: 11px; }
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; margin: 25px auto; }
+  .intro { padding: 5px 2px 10px; }
+  .dashboard { grid-column: auto; padding: 18px; }
+  .checkin { padding: 20px; }
+}

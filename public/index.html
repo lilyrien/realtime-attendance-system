@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassTrack | Real-Time Attendance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✓</div>
+    <div>
+      <h1>ClassTrack</h1>
+      <p>Real-Time Attendance Monitoring</p>
+    </div>
+    <div class="live"><span></span> LIVE SYSTEM</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">CLASSROOM MANAGEMENT</p>
+      <h2>Attendance made<br><span>simple and instant.</span></h2>
+      <p class="intro-copy">Record your attendance and see the class list update live on the dashboard.</p>
+      <div class="date-line" id="today"></div>
+    </section>
+
+    <section class="checkin panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">STUDENT PORTAL</p>
+          <h3>Student Check-In</h3>
+        </div>
+        <div class="icon-box">＋</div>
+      </div>
+      <form id="attendanceForm">
+        <label for="studentName">Full name</label>
+        <input id="studentName" name="name" placeholder="e.g. Juan Dela Cruz" maxlength="60" required>
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" placeholder="e.g. 2026-0001" maxlength="30" required>
+        <button type="submit">Record My Attendance <span>→</span></button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </form>
+      <p class="small-note">Each student ID can only be recorded once during this session.</p>
+    </section>
+
+    <section class="dashboard panel">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">TEACHER DASHBOARD</p>
+          <h3>Attendance Overview</h3>
+        </div>
+        <button class="clear-button" id="clearButton" type="button">Clear list</button>
+      </div>
+      <div class="stat-card">
+        <div>
+          <p>Students present</p>
+          <strong id="totalPresent">0</strong>
+        </div>
+        <div class="stat-icon">✓</div>
+      </div>
+      <div class="table-heading">
+        <h4>Recent check-ins</h4>
+        <span id="recordLabel">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>STUDENT</th><th>STUDENT ID</th><th>TIME</th><th>STATUS</th></tr>
+          </thead>
+          <tbody id="attendanceRows">
+            <tr class="empty-row"><td colspan="4">No attendance recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice" id="notice" aria-live="polite">Waiting for attendance records...</p>
+    </section>
+  </main>
+  <footer>ClassTrack · Student attendance demo application</footer>
+</body>
+</html>
